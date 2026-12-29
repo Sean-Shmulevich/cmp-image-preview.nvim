@@ -13,6 +13,7 @@ Select an image file in your completion menu, and its preview takes the place of
 - The box fits the image, from 1×1 icons to 4000×3000 photos
 - PNG, JPEG, WebP, SVG, GIF, HEIC and more
 - Loads on the first Insert mode, and never blocks typing
+- Works over SSH
 - Terminals without image support keep their normal menu
 
 ## Requirements
@@ -99,7 +100,8 @@ PNG, JPEG, WebP, SVG, GIF, BMP, TIFF, HEIC, AVIF and ICO, as far as your ImageMa
 - blink.cmp needs `completion.documentation.auto_show = true`, or its key to show documentation.
 - The first preview of a large file can take a moment, because snacks.nvim converts it to PNG. After that
   it is cached.
-- Tested on macOS. Linux and SSH should work, but have not been tried in a real terminal.
+- Over SSH, images travel through the connection, so the first preview of each file depends on its speed.
+- Tried in real terminals on macOS only. On Linux, just the automated tests have run.
 
 ## Contributing
 
