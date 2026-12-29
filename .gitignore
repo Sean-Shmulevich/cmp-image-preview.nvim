@@ -1,0 +1,4 @@
+.deps/
+.test/
+.luacheckcache
+doc/tags

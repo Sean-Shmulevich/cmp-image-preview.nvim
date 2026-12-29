@@ -1,0 +1,53 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: JohnnyMorganz/stylua-action@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          version: v2.7.0
+          args: --check lua plugin test
+      - run: sudo apt-get update && sudo apt-get install -y lua-check
+      - run: luacheck lua plugin test
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        nvim: [v0.11.7, stable, nightly]
+        menu: [cmp, blink, native, lsp, mini, coq]
+        exclude:
+          - nvim: v0.11.7 # coq_nvim needs its older Python version there
+            menu: coq
+    steps:
+      - uses: actions/checkout@v4
+      - uses: rhysd/action-setup-vim@v1
+        with:
+          neovim: true
+          version: ${{ matrix.nvim }}
+      - run: sudo apt-get update && sudo apt-get install -y imagemagick librsvg2-bin libheif1 fonts-dejavu-core
+      - run: sh test/deps.sh
+      - run: nvim -l test/run.lua ${{ matrix.menu }}
+
+  install:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        nvim: [v0.11.7, stable, nightly]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: rhysd/action-setup-vim@v1
+        with:
+          neovim: true
+          version: ${{ matrix.nvim }}
+      - run: sh test/deps.sh
+      - run: nvim -l test/install.lua # lazy.nvim, and vim.pack from 0.12

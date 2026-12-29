@@ -1,0 +1,7 @@
+{
+  "runtime.version": "LuaJIT",
+  "workspace.library": ["$VIMRUNTIME/lua", ".deps/snacks.nvim/lua"],
+  "workspace.ignoreDir": [".deps", ".test"],
+  "workspace.checkThirdParty": false,
+  "diagnostics.globals": ["vim", "Snacks"]
+}
